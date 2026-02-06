@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>somebody to love</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #f6f0e8;
+      --ink: #2a2320;
+      --faded: #7a6d64;
+      --gold: #b89b6a;
+      --rose: #c08a9a;
+      --soft-pink: #f8e1e7;
+      --shadow-light: rgba(0,0,0,.1);
+      --shadow-dark: rgba(0,0,0,.3);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, var(--paper) 0%, var(--soft-pink) 100%);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url('https://www.transparenttextures.com/patterns/aged-paper.png');
+      opacity: .2;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "💖";
+      position: fixed;
+      top: 10%;
+      left: 5%;
+      font-size: 2rem;
+      opacity: .3;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    header {
+      text-align: center;
+      padding: 5rem 1.5rem 4rem;
+      position: relative;
+    }
+
+    header::before {
+      content: "🌸";
+      position: absolute;
+      top: 2rem;
+      left: 10%;
+      font-size: 1.5rem;
+      opacity: .6;
+      animation: float 8s ease-in-out infinite reverse;
+    }
+
+    header::after {
+      content: "🌸";
+      position: absolute;
+      top: 2rem;
+      right: 10%;
+      font-size: 1.5rem;
+      opacity: .6;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-style: italic;
+      margin: 0;
+      text-shadow: 2px 2px 4px var(--shadow-light);
+      background: linear-gradient(45deg, var(--ink), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    header p {
+      font-style: italic;
+      color: var(--faded);
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 2rem 1.5rem 6rem;
+      position: relative;
+    }
+
+    .collage {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 3rem 2.5rem;
+    }
+
+    .song {
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(245,235,225,.95));
+      padding: 1.6rem 1.7rem 2rem;
+      border: 2px solid rgba(184,155,106,.5);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px var(--shadow-light);
+      position: relative;
+      transform: rotate(calc(-3deg + 6deg * var(--r))) scale(0.98);
+      transition: all .5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .song::before {
+      content: "❀";
+      position: absolute;
+      top: -16px;
+      left: 18px;
+      font-size: 1.4rem;
+      color: var(--rose);
+      opacity: .8;
+      transition: opacity .3s;
+    }
+
+    .song::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(184,155,106,.4);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .song:hover {
+      transform: scale(1.08) rotate(0deg);
+      box-shadow: 0 25px 50px var(--shadow-dark);
+      z-index: 5;
+    }
+
+    .song:hover::before {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+
+    .song h3 {
+      margin: 0 0 .4rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .song span {
+      font-size: .95rem;
+      font-style: italic;
+      color: var(--faded);
+    }
+
+    .song:nth-child(odd) {
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(248,225,231,.95));
+    }
+
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(246,240,232,.9);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    .popup.active { display: flex; }
+
+    .popup-content {
+      background: linear-gradient(135deg, #fffaf3 0%, var(--soft-pink) 100%);
+      padding: 3rem 3.5rem;
+      border: 3px solid var(--gold);
+      border-radius: 16px;
+      box-shadow: 0 35px 70px var(--shadow-dark);
+      max-width: 450px;
+      text-align: center;
+      position: relative;
+      animation: fadeUp .5s ease;
+      transform: scale(0.9);
+      transition: transform .3s;
+    }
+
+    .popup.active .popup-content {
+      transform: scale(1);
+    }
+
+    .popup-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      margin-bottom: .6rem;
+      font-size: 1.8rem;
+      color: var(--ink);
+    }
+
+    .popup-content p {
+      font-style: italic;
+      color: var(--faded);
+      font-size: 1.05rem;
+    }
+
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      cursor: pointer;
+      font-size: 1.4rem;
+      color: var(--gold);
+      transition: color .3s;
+    }
+
+    .close:hover {
+      color: var(--rose);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px) scale(.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    footer {
+      text-align: center;
+      padding: 4rem 1rem 3rem;
+      font-size: .9rem;
+      color: var(--faded);
+      position: relative;
+    }
+
+    footer::before {
+      content: "✨";
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.2rem;
+      opacity: .7;
+    }
+
+    @media (max-width: 768px) {
+      .collage {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 2rem 1.5rem;
+      }
+      header h1 {
+        font-size: 2.8rem;
+      }
+      .song {
+        padding: 1.2rem 1.3rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>somebody to love</h1>
+  <p>touch the songs. keep the feeling.</p>
+</header>
+
+<main>
+  <section class="collage">
+    <div class="song" style="--r:.1" data-note="soft and eternal"><h3>There Is a Light That Never Goes Out</h3><span>The Smiths</span></div>
+    <div class="song" style="--r:.6" data-note="classic heaven"><h3>Heaven</h3><span>Bryan Adams</span></div>
+    <div class="song" style="--r:.3" data-note="neon sadness"><h3>Girls Just Want Have Some</h3><span>Chromatics</span></div>
+    <div class="song" style="--r:.8" data-note="gentle memory"><h3>If Ever You're in My Arms Again</h3><span>Peabo Bryson</span></div>
+    <div class="song" style="--r:.2" data-note="material dreams"><h3>Material Girl</h3><span>Madonna</span></div>
+    <div class="song" style="--r:.5" data-note="smooth nights"><h3>Smooth Operator</h3><span>Sade</span></div>
+    <div class="song" style="--r:.9" data-note="barroom poetry"><h3>Piano Man</h3><span>Billy Joel</span></div>
+    <div class="song" style="--r:.4" data-note="ironic era"><h3>1985</h3><span>Bo Burnham</span></div>
+    <div class="song" style="--r:.7" data-note="euro love"><h3>Cheri Cheri Lady</h3><span>Modern Talking</span></div>
+    <div class="song" style="--r:.1" data-note="forever young"><h3>Forever Young</h3><span>Alphaville</span></div>
+    <div class="song" style="--r:.6" data-note="timeless vow"><h3>Can't Help Falling in Love</h3><span>Elvis Presley</span></div>
+    <div class="song" style="--r:.3" data-note="operatic chaos"><h3>Bohemian Rhapsody</h3><span>Queen</span></div>
+    <div class="song" style="--r:.8" data-note="uptown charm"><h3>Uptown Girl</h3><span>Billy Joel</span></div>
+    <div class="song" style="--r:.2" data-note="spotlight"><h3>Super Trouper</h3><span>ABBA</span></div>
+    <div class="song" style="--r:.5" data-note="watchful eyes"><h3>Angeleyes</h3><span>ABBA</span></div>
+    <div class="song" style="--r:.9" data-note="cannot look away"><h3>Can't Take My Eyes Off You</h3><span>Frankie Valli</span></div>
+    <div class="song" style="--r:.4" data-note="girls night"><h3>Girls Just Want To Have Fun</h3><span>Cyndi Lauper</span></div>
+    <div class="song" style="--r:.7" data-note="motherly tears"><h3>Slipping Through My Fingers</h3><span>ABBA</span></div>
+    <div class="song" style="--r:.1" data-note="west coast dream"><h3>California Dreamin'</h3><span>The Mamas & The Papas</span></div>
+    <div class="song" style="--r:.6" data-note="italian joy"><h3>Mamma Mia</h3><span>ABBA</span></div>
+    <div class="song" style="--r:.3" data-note="tragic romance"><h3>(I Just) Died In Your Arms</h3><span>Cutting Crew</span></div>
+    <div class="song" style="--r:.8" data-note="royal dance"><h3>Dancing Queen</h3><span>ABBA</span></div>
+    <div class="song" style="--r:.2" data-note="midnight wish"><h3>Gimme! Gimme! Gimme!</h3><span>ABBA</span></div>
+    <div class="song" style="--r:.5" data-note="gold temptation"><h3>Money, Money, Money</h3><span>ABBA</span></div>
+    <div class="song" style="--r:.9" data-note="standing still"><h3>The Man Who Can't Be Moved</h3><span>The Script</span></div>
+    <div class="song" style="--r:.4" data-note="broken even"><h3>Breakeven</h3><span>The Script</span></div>
+    <div class="song" style="--r:.7" data-note="american memory"><h3>American Pie</h3><span>Don McLean</span></div>
+    <div class="song" style="--r:.1" data-note="unchanging love"><h3>Nothing's Gonna Change My Love For You</h3><span>George Benson</span></div>
+    <div class="song" style="--r:.6" data-note="boyband vow"><h3>I Want It That Way</h3><span>Backstreet Boys</span></div>
+    <div class="song" style="--r:.3" data-note="air supply"><h3>Making Love Out of Nothing at All</h3><span>Air Supply</span></div>
+    <div class="song" style="--r:.8" data-note="soft devotion"><h3>My Love</h3><span>Westlife</span></div>
+    <div class="song" style="--r:.2" data-note="white romance"><h3>Beautiful In White</h3><span>Shane Filan</span></div>
+    <div class="song" style="--r:.5" data-note="losing game"><h3>The Winner Takes It All</h3><span>ABBA</span></div>
+    <div class="song" style="--r:.9" data-note="lingering heart"><h3>Linger</h3><span>The Cranberries</span></div>
+    <div class="song" style="--r:.4" data-note="aching eyes"><h3>Iris</h3><span>The Goo Goo Dolls</span></div>
+    <div class="song" style="--r:.7" data-note="please let me"><h3>Please, Please, Please, Let Me Get What I Want</h3><span>The Smiths</span></div>
+  </section>
+</main>
+
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <div class="close" onclick="closePopup()">✕</div>
+    <h2 id="popupTitle"></h2>
+    <p id="popupNote"></p>
+  </div>
+</div>
+
+<footer>
+  kept softly, not loudly
+</footer>
+
+<script>
+  const songs = document.querySelectorAll('.song');
+  const popup = document.getElementById('popup');
+  const title = document.getElementById('popupTitle');
+  const note = document.getElementById('popupNote');
+
+  songs.forEach(song => {
+    song.addEventListener('click', () => {
+      title.textContent = song.querySelector('h3').textContent;
+      note.textContent = song.dataset.note;
+      popup.classList.add('active');
+    });
+  });
+
+  function closePopup() {
+    popup.classList.remove('active');
+  }
+
+  // Tambahan: Tutup popup dengan klik di luar
+  popup.addEventListener('click', (e) => {
+    if (e.target === popup) {
+      closePopup();
+    }
+  });
+</script>
+
+</body>
+</html>
